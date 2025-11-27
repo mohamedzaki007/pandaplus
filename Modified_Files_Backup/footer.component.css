@@ -1,0 +1,246 @@
+/* ========================================
+   HIGH LINE FOOTER - Professional Style
+   ======================================== */
+
+footer {
+  position: relative;
+  margin-top: 4rem;
+  overflow: hidden;
+  
+  /* Glass Effect */
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  /* Border & Shadow */
+  border-top: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08), 0 0 30px rgba(139, 92, 246, 0.15);
+}
+
+/* Dark Mode */
+:host-context(.dark) footer {
+  background: rgba(10, 15, 30, 0.9);
+  border-top-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4), 0 0 40px rgba(59, 130, 246, 0.25);
+}
+
+/* Top Gradient Line */
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.6) 20%,
+    rgba(59, 130, 246, 0.6) 80%,
+    transparent
+  );
+  opacity: 0.8;
+}
+
+:host-context(.dark) footer::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.8) 20%,
+    rgba(139, 92, 246, 0.8) 80%,
+    transparent
+  );
+}
+
+/* ========================================
+   Footer Links - High Line Style
+   ======================================== */
+
+footer a,
+footer button {
+  position: relative;
+  color: #64748b;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+footer a:hover,
+footer button:hover {
+  color: #8b5cf6;
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+  transform: translateX(4px);
+}
+
+:host-context(.dark) footer a,
+:host-context(.dark) footer button {
+  color: #94a3b8;
+}
+
+:host-context(.dark) footer a:hover,
+:host-context(.dark) footer button:hover {
+  color: #60a5fa;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+/* ========================================
+   Footer Headings
+   ======================================== */
+
+footer h3,
+footer h4 {
+  position: relative;
+  font-weight: 700;
+  color: #1e293b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+:host-context(.dark) footer h3,
+:host-context(.dark) footer h4 {
+  color: #f1f5f9;
+}
+
+/* Gradient Text for Logo/Brand */
+footer h3.gradient-text {
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   Social Icons - Neon Effect
+   ======================================== */
+
+footer .social-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #8b5cf6;
+  transition: all 0.3s ease;
+}
+
+footer .social-icon:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 
+    0 4px 15px rgba(139, 92, 246, 0.3),
+    0 0 20px rgba(139, 92, 246, 0.2);
+  transform: translateY(-4px) scale(1.05);
+}
+
+:host-context(.dark) footer .social-icon {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #60a5fa;
+}
+
+:host-context(.dark) footer .social-icon:hover {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 
+    0 4px 15px rgba(59, 130, 246, 0.4),
+    0 0 25px rgba(59, 130, 246, 0.3);
+}
+
+/* ========================================
+   Contact Info Icons
+   ======================================== */
+
+footer .contact-icon {
+  color: #8b5cf6;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.3));
+}
+
+:host-context(.dark) footer .contact-icon {
+  color: #60a5fa;
+  filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.4));
+}
+
+/* ========================================
+   Divider Line
+   ======================================== */
+
+footer hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.3) 20%,
+    rgba(139, 92, 246, 0.3) 80%,
+    transparent
+  );
+  margin: 2rem 0;
+}
+
+:host-context(.dark) footer hr {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(59, 130, 246, 0.4) 20%,
+    rgba(59, 130, 246, 0.4) 80%,
+    transparent
+  );
+}
+
+/* ========================================
+   Copyright Text
+   ======================================== */
+
+footer .copyright {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+:host-context(.dark) footer .copyright {
+  color: #94a3b8;
+}
+
+/* ========================================
+   Legal Links (Privacy, Terms)
+   ======================================== */
+
+footer .legal-links a,
+footer .legal-links button {
+  position: relative;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+footer .legal-links a:hover,
+footer .legal-links button:hover {
+  background: rgba(139, 92, 246, 0.1);
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2);
+  transform: translateY(-2px);
+}
+
+:host-context(.dark) footer .legal-links a:hover,
+:host-context(.dark) footer .legal-links button:hover {
+  background: rgba(59, 130, 246, 0.15);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+  footer {
+    margin-top: 3rem;
+  }
+  
+  footer .social-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+

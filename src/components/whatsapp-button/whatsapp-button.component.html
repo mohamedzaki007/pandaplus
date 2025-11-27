@@ -1,0 +1,10 @@
+<a [href]="whatsappUrl()" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gradient-to-r from-brand-purple to-brand-blue hover:from-purple-600 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-purple dark:focus:ring-offset-dark-card transition-all duration-300 transform hover:scale-105 shadow-lg">
+  <!-- WhatsApp Icon -->
+  <svg class="w-6 h-6 ltr:mr-3 rtl:ml-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.886-.001 2.267.655 4.398 1.908 6.161l-1.317 4.814 4.896-1.295zM9.266 8.39c-.195-.318-.318-.39-.426-.39h-.318c-.111 0-.261.045-.39.207-.13.164-.48.475-.48.975s.48 1.132.545 1.22c.065.088.975 1.567 2.37 2.088 1.148.411 1.356.326 1.605.306c.25.02 1.588-.645 1.837-.919.249-.275.249-.51.164-.597-.085-.088-.195-.13-.39-.207-.195-.075-1.155-.57-1.335-.645-.18-.075-.318-.112-.446.112-.13.224-.504.645-.612.75-.111.104-.196.118-.33.075-.134-.045-.582-.21-.998-.62-.328-.328-.545-.733-.59-1.125-.045-.39-.015-.582.075-.688.081-.104.18-.135.246-.224.065-.088.111-.164.164-.249.053-.085.023-.164-.015-.249-.04-.088-.352-.85-.479-1.15z"/>
+  </svg>
+  <span class="font-semibold">{{ buttonText() ? buttonText() : t().contact_whatsapp }}</span>
+</a>

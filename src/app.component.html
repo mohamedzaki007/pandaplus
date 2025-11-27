@@ -1,0 +1,89 @@
+<div
+  [class.font-cairo]="translationService.language() === 'ar'"
+  [dir]="direction()"
+  class="relative min-h-screen bg-gray-50 dark:bg-[#040918] text-gray-900 dark:text-gray-100 overflow-hidden transition-colors duration-300"
+>
+  <!-- Background Gradients: Adjusted for Light/Dark Modes -->
+  <div class="absolute inset-x-0 -top-40 h-80 bg-gradient-to-br from-brand-purple/10 to-brand-blue/10 dark:from-brand-purple/20 dark:to-brand-blue/20 blur-[120px] opacity-70 pointer-events-none"></div>
+  <div class="absolute inset-x-10 top-32 h-[32rem] rounded-[40px] border border-black/5 dark:border-white/5 bg-gradient-to-b from-black/5 to-transparent dark:from-white/5 dark:to-transparent blur-[220px] opacity-40 pointer-events-none"></div>
+
+  <div class="relative z-10">
+    <app-header 
+      [currentPage]="currentPage()" 
+      [currentTheme]="theme()" 
+      [isScrolled]="scrolled()"
+      (pageChange)="changePage($event)" 
+      (themeToggle)="toggleTheme()" />
+    
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-16 transition-opacity duration-500">
+    @switch (currentPage()) {
+      @case ('cover') {
+        <div class="flex flex-col items-center space-y-16">
+          <app-cover class="w-full" (pageChange)="changePage($event)"></app-cover>
+          
+          <div class="section-divider"></div>
+          
+          <app-services-highlight class="w-full" (navigate)="changePage($event)"></app-services-highlight>
+
+          <div class="section-divider"></div>
+
+          <app-ai-recommender class="w-full"></app-ai-recommender>
+
+          <div class="section-divider"></div>
+
+          <app-advantages class="w-full"></app-advantages>
+          
+          <div class="section-divider"></div>
+
+          <app-testimonials class="w-full"></app-testimonials>
+
+          <div class="section-divider"></div>
+          
+          <app-faq class="w-full"></app-faq>
+        </div>
+      }
+      @case ('web') {
+        <app-web-services></app-web-services>
+      }
+      @case ('marketing') {
+        <app-marketing-services></app-marketing-services>
+      }
+      @case ('about') {
+        <app-about-us></app-about-us>
+      }
+      @case ('contact') {
+        <app-contact-us></app-contact-us>
+      }
+      @case ('privacy') {
+        <app-privacy-policy></app-privacy-policy>
+      }
+      @case ('terms') {
+        <app-terms-conditions></app-terms-conditions>
+      }
+    }
+  </main>
+
+    <app-footer 
+      [currentTheme]="theme()"
+      (pageChange)="changePage($event)">
+    </app-footer>
+  <app-back-to-top-button 
+    [isVisible]="showBackToTop()"
+    (scrollToTop)="onScrollToTop()">
+  </app-back-to-top-button>
+  <app-promo-popup
+    [isVisible]="showPromoPopup()"
+    (closePopup)="onClosePromoPopup()">
+  </app-promo-popup>
+  <app-request-quote-fab></app-request-quote-fab>
+  <app-chatbot-fab (toggleChat)="toggleChatbot()"></app-chatbot-fab>
+  <app-chatbot 
+    [isVisible]="isChatbotOpen()" 
+    [currentPage]="currentPage()"
+    (closeChat)="toggleChatbot()">
+  </app-chatbot>
+  <app-chatbot-hint
+    [isVisible]="showChatbotHint() && !isChatbotOpen()"
+    (closeHint)="onCloseChatbotHint()">
+  </app-chatbot-hint>
+</div>

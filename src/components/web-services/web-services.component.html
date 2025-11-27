@@ -1,0 +1,139 @@
+<section class="animate-fade-in py-12">
+  <div class="text-center mb-16">
+    <h2 class="text-4xl md:text-5xl font-black bg-gradient-to-r from-brand-purple via-white to-brand-blue text-transparent bg-clip-text drop-shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+      {{ t().web_services_title }}
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 lg:gap-6 max-w-7xl mx-auto px-4">
+    
+    <!-- Starter Package -->
+    <div class="web-package-card pkg-starter group">
+      <div class="package-badge">
+        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"></path></svg>
+        50% OFF
+      </div>
+      
+      <div class="package-icon">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      
+      <h3 class="text-2xl font-bold text-white mb-4">{{ t().starter_package }}</h3>
+      <p class="text-gray-400 text-sm mb-6 min-h-[3rem]">{{ t().starter_desc }}</p>
+      
+      <div class="price-container">
+        <div class="flex items-baseline justify-center gap-2">
+          <span class="current-price">{{ t().starter_price }}</span>
+          <span class="text-sm text-gray-400">{{ t().price_currency }}</span>
+        </div>
+        <span class="old-price">{{ t().starter_price_original }} {{ t().price_currency }}</span>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 mb-6 text-sm font-bold text-brand-purple">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+        50% OFF
+      </div>
+      
+      <div class="mt-auto">
+        <app-whatsapp-button class="block w-full" [message]="t().starter_package" [buttonText]="t().contact_whatsapp" />
+      </div>
+    </div>
+
+    <!-- Business Package -->
+    <div class="web-package-card pkg-business group">
+      <div class="package-badge">
+        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        Most Popular
+      </div>
+      
+      <div class="package-icon">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+      </div>
+      
+      <h3 class="text-2xl font-bold text-white mb-4">{{ t().business_package }}</h3>
+      <p class="text-gray-400 text-sm mb-6 min-h-[3rem]">{{ t().business_desc }}</p>
+      
+      <div class="price-container">
+        <div class="flex items-baseline justify-center gap-2">
+          <span class="current-price">{{ t().business_price }}</span>
+          <span class="text-sm text-gray-400">{{ t().price_currency }}</span>
+        </div>
+        <span class="old-price">{{ t().business_price_original }} {{ t().price_currency }}</span>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 mb-6 text-sm font-bold text-brand-blue">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        Most Popular
+      </div>
+
+      <div class="mt-auto">
+        <app-whatsapp-button class="block w-full" [message]="t().business_package" [buttonText]="t().contact_whatsapp" />
+      </div>
+    </div>
+
+    <!-- Premium Package -->
+    <div class="web-package-card pkg-premium group scale-105 z-10 shadow-2xl">
+      <div class="package-badge">
+        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1M12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"/></svg>
+        Best Value
+      </div>
+      
+      <div class="package-icon">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      </div>
+      
+      <h3 class="text-2xl font-bold text-white mb-4">{{ t().premium_package }}</h3>
+      <p class="text-gray-400 text-sm mb-6 min-h-[3rem]">{{ t().premium_desc }}</p>
+      
+      <div class="price-container">
+        <div class="flex items-baseline justify-center gap-2">
+          <span class="current-price">{{ t().premium_price }}</span>
+          <span class="text-sm text-gray-400">{{ t().price_currency }}</span>
+        </div>
+        <span class="old-price">{{ t().premium_price_original }} {{ t().price_currency }}</span>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 mb-6 text-sm font-bold text-yellow-500">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/></svg>
+        Premium Choice
+      </div>
+
+      <div class="mt-auto">
+        <app-whatsapp-button class="block w-full" [message]="t().premium_package" [buttonText]="t().contact_whatsapp" />
+      </div>
+    </div>
+
+    <!-- Landing Page Package -->
+    <div class="web-package-card pkg-landing group">
+      <div class="package-badge">
+        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Quick Start
+      </div>
+      
+      <div class="package-icon">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </div>
+      
+      <h3 class="text-2xl font-bold text-white mb-4">{{ t().landing_page_package }}</h3>
+      <p class="text-gray-400 text-sm mb-6 min-h-[3rem]">{{ t().landing_page_desc }}</p>
+      
+      <div class="price-container">
+        <div class="flex items-baseline justify-center gap-2">
+          <span class="current-price">{{ t().landing_page_price }}</span>
+          <span class="text-sm text-gray-400">{{ t().price_currency }}</span>
+        </div>
+        <span class="old-price">{{ t().landing_page_original }} {{ t().price_currency }}</span>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 mb-6 text-sm font-bold text-green-500">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+        Quick Start
+      </div>
+
+      <div class="mt-auto">
+        <app-whatsapp-button class="block w-full" [message]="t().landing_page_package" [buttonText]="t().contact_whatsapp" />
+      </div>
+    </div>
+
+  </div>
+</section>

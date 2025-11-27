@@ -1,0 +1,79 @@
+<section class="py-24 relative overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-7xl pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-purple/10 blur-[120px] rounded-full animate-pulse-slow"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-blue/10 blur-[120px] rounded-full animate-pulse-slow" style="animation-delay: 2s;"></div>
+  </div>
+
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center mb-16 space-y-4">
+      <span class="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-white/5 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-gray-600 dark:text-white/70">
+        {{ translationService.language() === 'ar' ? 'خدمات متكاملة' : 'All-in-one services' }}
+      </span>
+      <h2 class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-brand-blue to-brand-purple dark:via-white dark:to-brand-blue drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+        {{ t().services_highlight_title }}
+      </h2>
+      <p class="text-xl text-gray-600 dark:text-gray-400 font-light max-w-2xl mx-auto">
+        {{ translationService.language() === 'ar' ? 'اختر المسار الأنسب لنجاحك الرقمي' : 'Choose the perfect path for your digital success' }}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+      <!-- Web Services Card -->
+      <div class="neon-card card-purple p-8 text-center group cursor-pointer" (click)="navigateTo('web')">
+        <div class="floating-badge" [ngClass]="{'right-5': direction() === 'ltr', 'left-5': direction() === 'rtl'}">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+          {{ t().nav_web_services }}
+        </div>
+        
+        <div class="icon-glow">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        </div>
+
+        <h3 class="text-2xl font-bold text-white mb-4">{{ t().nav_web_services }}</h3>
+        <p class="text-gray-400 mb-8 h-16 leading-relaxed">{{ t().services_highlight_web_desc }}</p>
+
+        <div class="mb-8 space-y-2">
+          <p class="text-xs text-gray-500 uppercase tracking-[0.3em]">{{ t().price_starts_from }}</p>
+          <div class="flex items-baseline justify-center gap-3">
+            <span class="price-original text-lg decoration-red-500/50 decoration-2">{{ t().starter_price_original }}</span>
+            <span class="price-tag text-4xl">{{ t().starter_price }}</span>
+            <span class="text-sm text-gray-400">{{ t().price_currency }}</span>
+          </div>
+        </div>
+
+        <button class="btn-glow w-full group-hover:shadow-[0_0_40px_rgba(139,92,246,0.6)] text-sm uppercase tracking-wider">
+          {{ t().services_view_web }}
+        </button>
+      </div>
+
+      <!-- Marketing Services Card -->
+      <div class="neon-card card-pink p-8 text-center group cursor-pointer" (click)="navigateTo('marketing')">
+        <div class="floating-badge" [ngClass]="{'right-5': direction() === 'ltr', 'left-5': direction() === 'rtl'}">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          {{ t().nav_marketing_services }}
+        </div>
+
+        <div class="icon-glow">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+        </div>
+
+        <h3 class="text-2xl font-bold text-white mb-4">{{ t().nav_marketing_services }}</h3>
+        <p class="text-gray-400 mb-8 h-16 leading-relaxed">{{ t().services_highlight_marketing_desc }}</p>
+
+        <div class="mb-8 space-y-2">
+          <p class="text-xs text-gray-500 uppercase tracking-[0.3em]">{{ t().price_starts_from }}</p>
+          <div class="flex items-baseline justify-center gap-3">
+            <span class="price-original text-lg decoration-red-500/50 decoration-2">{{ t().digital_marketing_original }}</span>
+            <span class="price-tag text-4xl">{{ t().digital_marketing_price }}</span>
+            <span class="text-sm text-gray-400">{{ t().price_currency }}</span>
+          </div>
+        </div>
+
+        <button class="btn-glow w-full group-hover:shadow-[0_0_40px_rgba(236,72,153,0.6)] text-sm uppercase tracking-wider">
+          {{ t().services_view_marketing }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

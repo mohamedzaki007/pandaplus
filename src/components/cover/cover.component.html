@@ -1,0 +1,92 @@
+<app-promo-banner />
+
+<section class="relative mt-8 w-full overflow-hidden rounded-[32px] border border-gray-200 dark:border-white/10 bg-white dark:bg-[#050811] px-6 py-20 sm:px-12 shadow-[0_30px_140px_rgba(15,23,42,0.1)] dark:shadow-[0_30px_140px_rgba(15,23,42,0.9)] group transition-colors duration-300">
+  <!-- Background Effects -->
+  <div class="absolute inset-0 hero-pattern opacity-10 dark:opacity-40 mix-blend-overlay transition-opacity duration-700 group-hover:opacity-20 dark:group-hover:opacity-60"></div>
+  
+  <!-- Glowing Orbs (Adjusted for Light Mode) -->
+  <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-blue/10 dark:bg-brand-blue/30 blur-[180px] rounded-full animate-float pointer-events-none"></div>
+  <div class="absolute top-20 left-20 w-72 h-72 bg-brand-purple/10 dark:bg-brand-purple/20 blur-[150px] rounded-full animate-float-delayed pointer-events-none"></div>
+  <div class="absolute -bottom-20 right-1/3 w-80 h-80 bg-pink-500/5 dark:bg-pink-500/10 blur-[160px] rounded-full animate-pulse-slow pointer-events-none"></div>
+
+  <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center space-y-8">
+    <!-- Badge -->
+    <span class="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-white/5 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-700 dark:text-white/90 backdrop-blur-md shadow-lg dark:shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-transform duration-300 hover:scale-105 cursor-default">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-blue"></span>
+      </span>
+      {{ translationService.language() === 'ar' ? 'حلول رقمية متطورة' : 'Next-gen digital solutions' }}
+    </span>
+
+    <!-- Main Title with Animated Gradient -->
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight tracking-tight text-gray-900 dark:text-white">
+      <span class="animated-gradient-text">
+        {{ t().cover_title }}
+      </span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl leading-relaxed font-light drop-shadow-sm dark:drop-shadow-lg">
+      {{ t().cover_subtitle }}
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-wrap items-center justify-center gap-6 pt-6">
+      <button
+        (click)="onGetStarted()"
+        class="relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-purple to-brand-blue px-10 py-4 text-base font-bold text-white shadow-lg dark:shadow-[0_0_40px_rgba(139,92,246,0.5)] transition-all duration-300 hover:shadow-xl dark:hover:shadow-[0_0_60px_rgba(139,92,246,0.7)] hover:-translate-y-1 active:scale-95 group/btn"
+      >
+        <span class="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></span>
+        {{ t().cover_cta }}
+        <svg class="w-5 h-5 ml-2 rtl:mr-2 rtl:ml-0 transition-transform duration-300 group-hover/btn:translate-x-1 rtl:group-hover/btn:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+      </button>
+      
+      <button
+        (click)="onViewMarketing()"
+        class="inline-flex items-center justify-center rounded-full border border-gray-300 dark:border-white/20 bg-white dark:bg-white/5 px-8 py-4 text-base font-semibold text-gray-700 dark:text-white backdrop-blur-md hover:bg-gray-50 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"
+      >
+        {{ translationService.language() === 'ar' ? 'تصفح خدماتنا الإبداعية' : 'Explore creative services' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Features Grid with High-Line Effect -->
+  <div class="mt-20 grid grid-cols-1 gap-6 text-center sm:grid-cols-3">
+    <!-- Card 1: Tailored Solutions -->
+    <div class="group relative spotlight-card rounded-3xl border border-gray-300 dark:border-brand-purple/30 bg-white dark:bg-gradient-to-br dark:from-[#0d1328]/90 dark:to-[#080d1a]/90 p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl dark:hover:shadow-[0_0_40px_rgba(139,92,246,0.4)] shadow-lg">
+      <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-purple/5 to-brand-blue/5 dark:from-brand-purple/10 dark:to-brand-blue/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div class="relative z-10">
+        <div class="h-16 w-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-brand-purple/20 to-brand-purple/10 dark:from-brand-purple/30 dark:to-brand-purple/20 flex items-center justify-center text-brand-purple dark:text-brand-purple shadow-lg dark:shadow-brand-purple/20 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+        </div>
+        <p class="font-bold text-gray-900 dark:text-white text-xl mb-2">{{ translationService.language() === 'ar' ? 'خدمة مخصصة' : 'Tailored Solutions' }}</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{{ translationService.language() === 'ar' ? 'مواقع مصممة حسب أهدافك' : 'Websites built around your goals' }}</p>
+      </div>
+    </div>
+
+    <!-- Card 2: 24/7 Support -->
+    <div class="group relative spotlight-card rounded-3xl border border-gray-300 dark:border-brand-blue/30 bg-white dark:bg-gradient-to-br dark:from-[#0d1328]/90 dark:to-[#080d1a]/90 p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl dark:hover:shadow-[0_0_40px_rgba(59,130,246,0.4)] shadow-lg">
+      <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-blue/5 to-brand-purple/5 dark:from-brand-blue/10 dark:to-brand-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div class="relative z-10">
+        <div class="h-16 w-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-brand-blue/20 to-brand-blue/10 dark:from-brand-blue/30 dark:to-brand-blue/20 flex items-center justify-center text-brand-blue dark:text-brand-blue shadow-lg dark:shadow-brand-blue/20 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </div>
+        <p class="font-bold text-gray-900 dark:text-white text-xl mb-2">{{ translationService.language() === 'ar' ? 'دعم 24/7' : '24/7 Support' }}</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{{ translationService.language() === 'ar' ? 'فريقنا معك خطوة بخطوة' : 'Always here when you need us' }}</p>
+      </div>
+    </div>
+
+    <!-- Card 3: Real Results -->
+    <div class="group relative spotlight-card rounded-3xl border border-gray-300 dark:border-pink-500/30 bg-white dark:bg-gradient-to-br dark:from-[#0d1328]/90 dark:to-[#080d1a]/90 p-8 backdrop-blur-md transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl dark:hover:shadow-[0_0_40px_rgba(236,72,153,0.4)] shadow-lg">
+      <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-pink-500/5 to-brand-purple/5 dark:from-pink-500/10 dark:to-brand-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div class="relative z-10">
+        <div class="h-16 w-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-pink-500/20 to-pink-500/10 dark:from-pink-500/30 dark:to-pink-500/20 flex items-center justify-center text-pink-500 dark:text-pink-400 shadow-lg dark:shadow-pink-500/20 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+        </div>
+        <p class="font-bold text-gray-900 dark:text-white text-xl mb-2">{{ translationService.language() === 'ar' ? 'نتائج ملموسة' : 'Real Results' }}</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{{ translationService.language() === 'ar' ? 'استراتيجيات مدعومة بالبيانات' : 'Data-driven growth strategies' }}</p>
+      </div>
+    </div>
+  </div>
+</section>

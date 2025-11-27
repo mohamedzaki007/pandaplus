@@ -1,0 +1,41 @@
+<section class="animate-fade-in text-gray-800 dark:text-gray-200">
+  <div class="text-center mb-16">
+    <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-brand-purple to-brand-blue text-transparent bg-clip-text mb-4">
+      {{ t().contact_us_title }}
+    </h1>
+    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+      {{ t().contact_us_subtitle }}
+    </p>
+  </div>
+
+  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+    <!-- WhatsApp Card -->
+    <div class="animated-gradient-border">
+      <div class="p-8 text-center">
+        <h2 class="text-2xl font-bold mb-2">{{ t().contact_us_whatsapp_title }}</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">{{ t().contact_us_whatsapp_desc }}</p>
+        <app-whatsapp-button [message]="t().request_quote_message" [buttonText]="t().contact_whatsapp"/>
+      </div>
+    </div>
+
+    <!-- Email Card -->
+    <div class="animated-gradient-border">
+      <div class="p-8 text-center">
+        <h2 class="text-2xl font-bold mb-2">{{ t().contact_us_email_title }}</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">{{ t().contact_us_email_desc }}</p>
+        <a href="mailto:{{t().contact_us_email_value}}" class="font-semibold text-brand-purple dark:text-brand-blue break-all">{{ t().contact_us_email_value }}</a>
+      </div>
+    </div>
+
+    <!-- Phone Card -->
+    <div class="animated-gradient-border">
+      <div class="p-8 text-center">
+        <h2 class="text-2xl font-bold mb-2">{{ t().contact_us_phone_title }}</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">{{ t().contact_us_phone_desc }}</p>
+        <a href="tel:{{t().phone}}" class="font-semibold text-brand-purple dark:text-brand-blue" [dir]="'ltr'">{{ t().phone }}</a>
+      </div>
+    </div>
+
+  </div>
+</section>

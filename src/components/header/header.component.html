@@ -1,0 +1,124 @@
+<header class="header-highline">
+  <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a (click)="onPageChange('cover')" class="flex items-center gap-3 cursor-pointer group">
+            <img [src]="currentTheme() === 'dark' ? 'image/logo-dark.webp' : 'image/logo-light.webp'" 
+                 alt="Panda Plus Digital" 
+                 class="h-12 sm:h-14 w-auto object-contain transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(139,92,246,0.6)]">
+        </a>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex lg:items-center lg:gap-2">
+        <button (click)="onPageChange('cover')" 
+                class="nav-btn"
+                [class.active]="currentPage() === 'cover'">
+          <span class="nav-btn-text">{{ t().nav_home }}</span>
+          @if(currentPage() === 'cover') {
+            <span class="nav-btn-glow"></span>
+          }
+        </button>
+        
+        <button (click)="onPageChange('web')" 
+                class="nav-btn"
+                [class.active]="currentPage() === 'web'">
+          <span class="nav-btn-text">{{ t().nav_web_services }}</span>
+          @if(currentPage() === 'web') {
+            <span class="nav-btn-glow"></span>
+          }
+        </button>
+        
+        <button (click)="onPageChange('marketing')" 
+                class="nav-btn"
+                [class.active]="currentPage() === 'marketing'">
+          <span class="nav-btn-text">{{ t().nav_marketing_services }}</span>
+          @if(currentPage() === 'marketing') {
+            <span class="nav-btn-glow"></span>
+          }
+        </button>
+        
+        <button (click)="onPageChange('about')" 
+                class="nav-btn"
+                [class.active]="currentPage() === 'about'">
+          <span class="nav-btn-text">{{ t().nav_about_us }}</span>
+          @if(currentPage() === 'about') {
+            <span class="nav-btn-glow"></span>
+          }
+        </button>
+        
+        <button (click)="onPageChange('contact')" 
+                class="nav-btn"
+                [class.active]="currentPage() === 'contact'">
+          <span class="nav-btn-text">{{ t().nav_contact_us }}</span>
+          @if(currentPage() === 'contact') {
+            <span class="nav-btn-glow"></span>
+          }
+        </button>
+      </div>
+      
+      <!-- Right Side Controls -->
+      <div class="flex items-center gap-3">
+        <button (click)="onLanguageToggle()" 
+                class="control-btn">
+          <span class="text-sm font-bold">{{ translationService.language() === 'ar' ? 'EN' : 'AR' }}</span>
+        </button>
+
+        <button (click)="onThemeToggle()" 
+                class="control-btn">
+          @if(currentTheme() === 'dark') {
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          } @else {
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          }
+        </button>
+
+        <!-- Mobile menu button -->
+        <button (click)="toggleMobileMenu()" 
+                type="button" 
+                class="control-btn mobile-toggle">
+          @if(!isMobileMenuOpen()) {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          } @else {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          }
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  @if (isMobileMenuOpen()) {
+    <div class="mobile-menu mobile-panel">
+      <div class="px-4 py-3 space-y-2">
+        <button (click)="onPageChange('cover')" 
+                class="mobile-nav-btn"
+                [class.active]="currentPage() === 'cover'">
+          {{ t().nav_home }}
+        </button>
+        <button (click)="onPageChange('web')" 
+                class="mobile-nav-btn"
+                [class.active]="currentPage() === 'web'">
+          {{ t().nav_web_services }}
+        </button>
+        <button (click)="onPageChange('marketing')" 
+                class="mobile-nav-btn"
+                [class.active]="currentPage() === 'marketing'">
+          {{ t().nav_marketing_services }}
+        </button>
+        <button (click)="onPageChange('about')" 
+                class="mobile-nav-btn"
+                [class.active]="currentPage() === 'about'">
+          {{ t().nav_about_us }}
+        </button>
+        <button (click)="onPageChange('contact')" 
+                class="mobile-nav-btn"
+                [class.active]="currentPage() === 'contact'">
+          {{ t().nav_contact_us }}
+        </button>
+      </div>
+    </div>
+  }
+</header>

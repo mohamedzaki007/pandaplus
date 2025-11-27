@@ -1,0 +1,44 @@
+<section class="rounded-[32px] border border-gray-200 dark:border-white/10 bg-white dark:bg-gradient-to-br dark:from-[#0d1328] dark:to-[#080d1a] px-6 py-16 shadow-lg dark:shadow-[0_30px_100px_rgba(15,23,42,0.7)] animate-fade-in transition-colors duration-300">
+  <div class="text-center mb-12 space-y-4">
+    <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-brand-purple to-brand-blue text-transparent bg-clip-text">
+      {{ t().testimonials_title }}
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+      {{ translationService.language() === 'ar' ? 'ثقة العملاء أهم أصولنا' : 'Client trust is our greatest asset.' }}
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 p-8 backdrop-blur shadow-sm dark:shadow-none">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-purple/5 dark:from-brand-purple/10 to-transparent opacity-60"></div>
+      <div class="relative z-10 space-y-6 text-start">
+        <p class="text-gray-700 dark:text-gray-200 text-base leading-relaxed">“{{ t().testimonial_1_quote }}”</p>
+        <div class="flex items-center gap-4">
+          <div class="h-12 w-12 rounded-full bg-gradient-to-r from-brand-purple to-brand-blue flex items-center justify-center text-white font-semibold shadow-md">
+            {{ translationService.language() === 'ar' ? 'أ' : 'A' }}
+          </div>
+          <div>
+            <p class="text-gray-900 dark:text-white font-semibold">{{ t().testimonial_1_name }}</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ t().testimonial_1_company }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 p-8 backdrop-blur shadow-sm dark:shadow-none">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-blue/5 dark:from-brand-blue/10 to-transparent opacity-60"></div>
+      <div class="relative z-10 space-y-6 text-start">
+        <p class="text-gray-700 dark:text-gray-200 text-base leading-relaxed">“{{ t().testimonial_2_quote }}”</p>
+        <div class="flex items-center gap-4">
+          <div class="h-12 w-12 rounded-full bg-gradient-to-r from-brand-blue to-cyan-400 flex items-center justify-center text-white font-semibold shadow-md">
+            {{ translationService.language() === 'ar' ? 'ف' : 'F' }}
+          </div>
+          <div>
+            <p class="text-gray-900 dark:text-white font-semibold">{{ t().testimonial_2_name }}</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">{{ t().testimonial_2_company }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,127 @@
+/* Container & Layout */
+.ai-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px; /* العرض الكبير زي الصورة */
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  background: rgba(15, 23, 42, 0.95); /* Dark background */
+  border-radius: 2rem;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 0 50px rgba(139, 92, 246, 0.15); /* Purple glow */
+  overflow: visible;
+}
+
+/* Glowing Border for Main Card */
+.ai-container::after {
+  content: '';
+  position: absolute;
+  top: -2px; bottom: -2px;
+  left: -2px; right: -2px;
+  background: linear-gradient(45deg, #8b5cf6, #3b82f6, #ec4899, #8b5cf6);
+  z-index: -1;
+  border-radius: 2rem;
+  background-size: 400%;
+  animation: glow-move 10s linear infinite;
+}
+
+@keyframes glow-move {
+  0% { background-position: 0 0; }
+  50% { background-position: 400% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* Floating Badge "Try Now" */
+.floating-badge {
+  position: absolute;
+  top: -25px;
+  right: 40px;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: bold;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+  animation: float-badge 3s ease-in-out infinite;
+  z-index: 20;
+  transform: rotate(5deg);
+}
+
+.floating-badge::before {
+  content: '🚀';
+  margin-right: 5px;
+}
+
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Animated Arrows */
+.animated-arrow {
+  animation: bounce-arrow 2s infinite;
+}
+
+@keyframes bounce-arrow {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Selection Boxes with "Dancing Border" */
+.selection-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.selection-box:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Snake Border Animation (The lines moving around) */
+.selection-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 1rem;
+  padding: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand-color, #8b5cf6), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background-size: 200% 100%;
+  animation: border-dance 3s linear infinite;
+  opacity: 0.5;
+}
+
+.selection-box:hover::before {
+  opacity: 1;
+  animation-duration: 1.5s; /* Speed up on hover */
+}
+
+@keyframes border-dance {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Specific Box Colors */
+.box-web { --brand-color: #3b82f6; }
+.box-mkt { --brand-color: #8b5cf6; }
+.box-des { --brand-color: #ec4899; }
+
+/* Option Buttons (Question Answers) */
+.option-button {
+  @apply p-4 rounded-xl border border-gray-200 dark:border-gray-700 
+  bg-white dark:bg-white/5 text-gray-700 dark:text-gray-200 font-semibold
+  hover:border-brand-purple hover:bg-brand-purple/5 dark:hover:bg-brand-purple/10 
+  hover:text-brand-purple transition-all duration-300 text-center shadow-sm hover:shadow-md;
+}

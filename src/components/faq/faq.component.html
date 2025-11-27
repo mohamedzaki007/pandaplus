@@ -1,0 +1,47 @@
+<section class="w-full max-w-4xl mx-auto py-16 animate-fade-in">
+  <div class="text-center mb-12 space-y-4">
+    <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-brand-purple to-brand-blue text-transparent bg-clip-text">
+      {{ t().faq_title }}
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+      {{ translationService.language() === 'ar' ? 'إجابات سريعة على أكثر أسئلتك تكرارًا' : 'Quick answers to your most common questions.' }}
+    </p>
+  </div>
+
+  <div class="space-y-4">
+    @for (faq of [
+      { title: t().faq_q1_title, answer: t().faq_q1_answer, idx: 0 },
+      { title: t().faq_q2_title, answer: t().faq_q2_answer, idx: 1 },
+      { title: t().faq_q3_title, answer: t().faq_q3_answer, idx: 2 },
+      { title: t().faq_q4_title, answer: t().faq_q4_answer, idx: 3 },
+    ]; track faq.idx) {
+      <div class="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gradient-to-r dark:from-[#101830] dark:to-[#0a1123] shadow-md dark:shadow-[0_20px_60px_rgba(15,23,42,0.6)] transition-all duration-300">
+        <button
+          (click)="toggleAccordion(faq.idx)"
+          class="flex w-full items-center justify-between px-6 py-5 text-start text-gray-900 dark:text-white font-semibold"
+        >
+          <span class="flex items-center gap-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-brand-purple to-brand-blue shadow-[0_0_10px_rgba(139,92,246,0.8)]"></span>
+            {{ faq.title }}
+          </span>
+          <svg
+            class="w-5 h-5 text-gray-500 dark:text-white/80 transition-transform duration-300"
+            [class.rotate-180]="openAccordion() === faq.idx"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+        @if (openAccordion() === faq.idx) {
+          <div class="px-6 pb-6 text-sm text-gray-600 dark:text-gray-300 animate-fade-in">
+            {{ faq.answer }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

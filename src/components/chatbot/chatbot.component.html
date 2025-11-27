@@ -1,0 +1,112 @@
+
+
+@if (isVisible()) {
+  <div class="fixed bottom-6 ltr:right-6 rtl:left-6 z-[90] flex flex-col w-[calc(100%-3rem)] sm:w-96 h-[70vh] max-h-[600px] bg-white dark:bg-dark-card shadow-2xl rounded-2xl overflow-hidden animate-slide-in">
+    
+    <!-- Header -->
+    <header class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+      <div class="flex items-center">
+        <!-- Panda Icon -->
+        <div class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-200 dark:bg-gray-700">
+            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.998 2.999a.998.998 0 0 0-1 1v1a1 1 0 1 0 2 0v-1a.998.998 0 0 0-1-1zm-14 0a.998.998 0 0 0-1 1v1a1 1 0 1 0 2 0v-1a.998.998 0 0 0-1-1zm6.219 2.344c-.219.125-.375.313-.438.563-.125.75.188 1.5.75 1.938.5.438 1.188.625 1.875.563.25-.063.438-.219.563-.438s.188-.438.125-.688c-.063-.25-.219-.438-.438-.563-.5-.375-1.125-.5-1.75-.438-.25.063-.5.125-.688.219zm1.781 5.969c-2.563-.063-5.063 1-6.938 2.938-1.75 1.75-2.75 4-2.813 6.438-.063 1.25.25 2.5.875 3.625.563 1.063 1.438 2 2.5 2.688 1.125.75 2.375 1.188 3.688 1.25 2.5.063 5-1 6.875-2.875 1.813-1.813 2.813-4.188 2.813-6.688 0-1.25-.25-2.5-.813-3.625-.563-1.125-1.438-2.063-2.5-2.75-1.063-.688-2.25-1.063-3.5-1.125zm-2.5 1.688c.813 0 1.5.688 1.5 1.5s-.688 1.5-1.5 1.5-1.5-.688-1.5-1.5.688-1.5 1.5-1.5zm5 0c.813 0 1.5.688 1.5 1.5s-.688 1.5-1.5 1.5-1.5-.688-1.5-1.5.688-1.5 1.5-1.5z"/></svg>
+        </div>
+        <h3 class="ltr:ml-2 rtl:mr-2 text-lg font-bold bg-gradient-to-r from-brand-purple to-brand-blue text-transparent bg-clip-text">
+          {{ t().chatbot_header }}
+        </h3>
+      </div>
+      <button (click)="onClose()" class="text-gray-400 hover:text-gray-800 dark:hover:text-white transition-colors">
+        <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Messages Container -->
+    <div #messageContainer class="flex-grow p-4 space-y-4 overflow-y-auto chat-scrollbar">
+      @for(message of messages(); track $index) {
+        <div class="flex items-end gap-2" [class.justify-end]="message.author === 'user'">
+          @if(message.author === 'bot') {
+            <!-- Bot Icon -->
+            <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center bg-gray-200 dark:bg-gray-700">
+               <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.998 2.999a.998.998 0 0 0-1 1v1a1 1 0 1 0 2 0v-1a.998.998 0 0 0-1-1zm-14 0a.998.998 0 0 0-1 1v1a1 1 0 1 0 2 0v-1a.998.998 0 0 0-1-1zm6.219 2.344c-.219.125-.375.313-.438.563-.125.75.188 1.5.75 1.938.5.438 1.188.625 1.875.563.25-.063.438-.219.563-.438s.188-.438.125-.688c-.063-.25-.219-.438-.438-.563-.5-.375-1.125-.5-1.75-.438-.25.063-.5.125-.688.219zm1.781 5.969c-2.563-.063-5.063 1-6.938 2.938-1.75 1.75-2.75 4-2.813 6.438-.063 1.25.25 2.5.875 3.625.563 1.063 1.438 2 2.5 2.688 1.125.75 2.375 1.188 3.688 1.25 2.5.063 5-1 6.875-2.875 1.813-1.813 2.813-4.188 2.813-6.688 0-1.25-.25-2.5-.813-3.625-.563-1.125-1.438-2.063-2.5-2.75-1.063-.688-2.25-1.063-3.5-1.125zm-2.5 1.688c.813 0 1.5.688 1.5 1.5s-.688 1.5-1.5 1.5-1.5-.688-1.5-1.5.688-1.5 1.5-1.5zm5 0c.813 0 1.5.688 1.5 1.5s-.688 1.5-1.5 1.5-1.5-.688-1.5-1.5.688-1.5 1.5-1.5z"/></svg>
+            </div>
+          }
+          <div class="max-w-xs md:max-w-sm px-4 py-2 rounded-2xl"
+               [class.rounded-bl-none]="message.author === 'bot'"
+               [class.rounded-br-none]="message.author === 'user'"
+               [class.bg-gray-200]="message.author === 'bot'"
+               [class.dark:bg-gray-700]="message.author === 'bot'"
+               [class.text-gray-800]="message.author === 'bot'"
+               [class.dark:text-gray-200]="message.author === 'bot'"
+               [class.bg-brand-blue]="message.author === 'user'"
+               [class.text-white]="message.author === 'user'">
+            <div class="text-sm prose" [innerHTML]="message.content"></div>
+          </div>
+        </div>
+      }
+
+      @if (isLoading()) {
+        <div class="flex items-end gap-2">
+           <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center bg-gray-200 dark:bg-gray-700">
+               <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.998 2.999a.998.998 0 0 0-1 1v1a1 1 0 1 0 2 0v-1a.998.998 0 0 0-1-1zm-14 0a.998.998 0 0 0-1 1v1a1 1 0 1 0 2 0v-1a.998.998 0 0 0-1-1zm6.219 2.344c-.219.125-.375.313-.438.563-.125.75.188 1.5.75 1.938.5.438 1.188.625 1.875.563.25-.063.438-.219.563-.438s.188-.438.125-.688c-.063-.25-.219-.438-.438-.563-.5-.375-1.125-.5-1.75-.438-.25.063-.5.125-.688.219zm1.781 5.969c-2.563-.063-5.063 1-6.938 2.938-1.75 1.75-2.75 4-2.813 6.438-.063 1.25.25 2.5.875 3.625.563 1.063 1.438 2 2.5 2.688 1.125.75 2.375 1.188 3.688 1.25 2.5.063 5-1 6.875-2.875 1.813-1.813 2.813-4.188 2.813-6.688 0-1.25-.25-2.5-.813-3.625-.563-1.125-1.438-2.063-2.5-2.75-1.063-.688-2.25-1.063-3.5-1.125zm-2.5 1.688c.813 0 1.5.688 1.5 1.5s-.688 1.5-1.5 1.5-1.5-.688-1.5-1.5.688-1.5 1.5-1.5zm5 0c.813 0 1.5.688 1.5 1.5s-.688 1.5-1.5 1.5-1.5-.688-1.5-1.5.688-1.5 1.5-1.5z"/></svg>
+            </div>
+          <div class="max-w-xs md:max-w-sm px-4 py-3 rounded-2xl rounded-bl-none bg-gray-200 dark:bg-gray-700">
+            <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                <div class="w-2 h-2 bg-brand-purple rounded-full animate-pulse [animation-delay:-0.3s]"></div>
+                <div class="w-2 h-2 bg-brand-purple rounded-full animate-pulse [animation-delay:-0.15s]"></div>
+                <div class="w-2 h-2 bg-brand-purple rounded-full animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Suggestions, Input Form & Error State -->
+    <div class="p-4 border-t border-gray-200 dark:border-gray-700 flex-shrink-0">
+      @if (!isLoading() && messages().length > 0 && messages()[messages().length - 1].author === 'bot' && messages()[messages().length - 1].suggestions?.length) {
+        <div class="flex flex-wrap justify-start gap-2 mb-3 animate-fade-in ltr:ml-10 rtl:mr-10">
+          @for(suggestion of messages()[messages().length - 1].suggestions; track suggestion) {
+              <button (click)="onSuggestionClick(suggestion)" class="px-3 py-1.5 text-sm font-medium text-brand-blue dark:text-brand-purple border border-brand-blue dark:border-brand-purple rounded-full hover:bg-brand-blue/10 dark:hover:bg-brand-purple/10 transition-colors">
+                  {{ suggestion }}
+              </button>
+          }
+        </div>
+      }
+
+      @if (lastMessageFailed()) {
+        <div class="text-center animate-fade-in">
+          <p class="text-sm font-medium text-red-700 dark:text-red-300 mb-3">{{ errorMessage() }}</p>
+          <div class="flex justify-center gap-3">
+              <button (click)="retryLastMessage()" class="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full border border-gray-400 dark:border-gray-500 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.667 0l3.182-3.182m0 0a8.25 8.25 0 00-11.667 0l-3.182 3.182" /></svg>
+                  <span>{{ t().chatbot_retry }}</span>
+              </button>
+              <button (click)="restartConversation()" class="px-4 py-2 text-sm font-semibold rounded-full border border-gray-400 dark:border-gray-500 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                  {{ t().chatbot_restart }}
+              </button>
+          </div>
+        </div>
+      } @else {
+        <form (submit)="onFormSubmit($event)" class="flex items-center space-x-2 rtl:space-x-reverse">
+          <input 
+            type="text" 
+            [value]="userInput()"
+            (input)="userInput.set($event.target.value)"
+            [placeholder]="t().chatbot_placeholder" 
+            class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full focus:outline-none focus:ring-2 focus:ring-brand-purple"
+            [disabled]="isLoading()"
+          />
+          <button 
+            type="submit" 
+            class="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-r from-brand-purple to-brand-blue text-white flex items-center justify-center disabled:opacity-50 transition-transform duration-200 transform hover:scale-110"
+            [disabled]="isLoading() || userInput().trim() === ''">
+            <svg class="w-5 h-5 ltr:transform ltr:rotate-90 rtl:transform rtl:-rotate-90" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </button>
+        </form>
+      }
+    </div>
+
+  </div>
+}

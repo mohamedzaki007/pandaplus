@@ -1,0 +1,133 @@
+/* Neon Glow Cards */
+.neon-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.8), rgba(0, 0, 0, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  overflow: visible;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 
+              0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.neon-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 1.6rem;
+  padding: 2px;
+  background: linear-gradient(45deg, transparent 40%, var(--glow-color, #8b5cf6) 50%, transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+.neon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px -5px var(--glow-color-dim, rgba(139, 92, 246, 0.3));
+  border-color: var(--glow-color, #8b5cf6);
+}
+
+.neon-card:hover::before {
+  opacity: 1;
+  animation: rotate-border 4s linear infinite;
+}
+
+/* Floating Badge */
+.floating-badge {
+  position: absolute;
+  top: -15px;
+  right: 20px; /* Default for LTR, will be flipped for RTL in HTML */
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  background: var(--badge-bg, linear-gradient(90deg, #8b5cf6, #3b82f6));
+  color: white;
+  font-weight: bold;
+  font-size: 0.875rem;
+  box-shadow: 0 0 20px var(--glow-color-dim, rgba(139, 92, 246, 0.5));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: float-badge 3s ease-in-out infinite;
+}
+
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Icon Container Glow */
+.icon-glow {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 0 30px var(--glow-color-dim, rgba(139, 92, 246, 0.2));
+}
+
+.icon-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--glow-color, #8b5cf6);
+  opacity: 0.5;
+  filter: blur(5px);
+}
+
+/* Pricing Styles */
+.price-tag {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #fff, #ccc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.price-original {
+  color: #ef4444;
+  text-decoration: line-through;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* Button Glow */
+.btn-glow {
+  background: var(--btn-bg, linear-gradient(90deg, #8b5cf6, #3b82f6));
+  color: white;
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px var(--glow-color-dim, rgba(139, 92, 246, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px var(--glow-color, #8b5cf6);
+}
+
+/* Specific Colors */
+.card-purple {
+  --glow-color: #8b5cf6;
+  --glow-color-dim: rgba(139, 92, 246, 0.3);
+  --badge-bg: linear-gradient(90deg, #8b5cf6, #6366f1);
+  --btn-bg: linear-gradient(90deg, #8b5cf6, #6366f1);
+}
+
+.card-pink {
+  --glow-color: #ec4899;
+  --glow-color-dim: rgba(236, 72, 153, 0.3);
+  --badge-bg: linear-gradient(90deg, #ec4899, #f43f5e);
+  --btn-bg: linear-gradient(90deg, #ec4899, #f43f5e);
+}

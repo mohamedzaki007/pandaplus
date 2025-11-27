@@ -1,0 +1,89 @@
+/* Advantages Cards */
+.advantage-card {
+  position: relative;
+  background: #050811;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  overflow: visible; /* Allow badge to stick out */
+}
+
+.advantage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  padding: 2px;
+  background: linear-gradient(45deg, transparent, var(--adv-color, #8b5cf6), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.advantage-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px -10px var(--adv-glow, rgba(139, 92, 246, 0.3));
+  border-color: var(--adv-color, #8b5cf6);
+}
+
+.advantage-card:hover::before {
+  opacity: 1;
+}
+
+/* Floating Badge for Cards */
+.card-badge {
+  position: absolute;
+  top: -12px;
+  padding: 0.4rem 1.2rem;
+  border-radius: 9999px;
+  background: var(--adv-color, #8b5cf6);
+  color: white;
+  font-weight: bold;
+  font-size: 0.75rem;
+  box-shadow: 0 0 15px var(--adv-glow, rgba(139, 92, 246, 0.5));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Icons */
+.icon-box {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem auto 1.5rem;
+  color: var(--adv-color, #8b5cf6);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+.advantage-card:hover .icon-box {
+  background: var(--adv-glow);
+  color: white;
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Colors */
+.adv-premium {
+  --adv-color: #3b82f6; /* Blue */
+  --adv-glow: rgba(59, 130, 246, 0.4);
+}
+
+.adv-powerful {
+  --adv-color: #10b981; /* Green */
+  --adv-glow: rgba(16, 185, 129, 0.4);
+}
+
+.adv-hot {
+  --adv-color: #f97316; /* Orange */
+  --adv-glow: rgba(249, 115, 22, 0.4);
+}

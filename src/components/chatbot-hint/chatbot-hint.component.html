@@ -1,0 +1,13 @@
+@if (isVisible()) {
+  <div class="fixed bottom-40 ltr:right-6 rtl:left-6 z-40 max-w-xs animate-slide-in">
+    <div class="relative bg-white dark:bg-dark-card rounded-lg shadow-lg p-3">
+        <div class="absolute -bottom-2 ltr:right-6 rtl:left-6 w-4 h-4 bg-white dark:bg-dark-card transform rotate-45"></div>
+        <button (click)="onClose()" class="absolute top-1 ltr:right-1 rtl:left-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200" title="Close hint">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <p class="text-sm text-gray-800 dark:text-gray-200 ltr:pr-4 rtl:pl-4">
+            {{ t().chatbot_hint }}
+        </p>
+    </div>
+  </div>
+}

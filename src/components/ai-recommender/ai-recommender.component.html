@@ -1,0 +1,219 @@
+<section class="py-20 relative overflow-hidden" id="ai-recommender">
+  
+  <!-- Main Container -->
+  <div class="container mx-auto px-4 relative z-10">
+    
+    <div class="ai-container animate-fade-in" [dir]="translationService.language() === 'ar' ? 'rtl' : 'ltr'">
+      
+      <!-- Floating Badge "Try Now" -->
+      <div class="floating-badge" [class.right-10]="translationService.language() === 'en'" [class.left-10]="translationService.language() === 'ar'" [class.rotate-12]="translationService.language() === 'en'" [class.-rotate-12]="translationService.language() === 'ar'">
+        {{ translationService.language() === 'ar' ? 'جربه الآن!' : 'Try Now!' }}
+      </div>
+
+      <!-- Header Section (Icon + Titles) -->
+      <div class="text-center mb-8">
+        <!-- Glowing Icon -->
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-brand-purple to-brand-blue shadow-lg shadow-brand-purple/30 mb-6 animate-pulse-slow">
+          <svg class="w-10 h-10 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.854 1.591-2.16 1.115-.366 1.923-1.429 1.923-2.647 0-1.05-.593-1.966-1.477-2.448-.523-.284-.773-.877-.671-1.462.13-.742.093-1.513-.121-2.235a6.002 6.002 0 00-11.996 0c-.214.722-.251 1.493-.121 2.235.102.585-.148 1.178-.671 1.462-.884.482-1.477 1.398-1.477 2.448 0 1.218.808 2.281 1.923 2.647.933.306 1.591 1.177 1.591 2.16V18m10.5-2.25h.008v.008h-.008V15.75zm-12 0h.008v.008h-.008V15.75z" />
+          </svg>
+        </div>
+
+        <!-- Title - Dynamic based on step -->
+        <h2 class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-blue mb-4 drop-shadow-sm leading-tight">
+          @if(step() === 0) { {{ t().ai_recommender_step_0_title }} }
+          @else if(step() === 1) { {{ t().ai_recommender_step_web_1_title }} }
+          @else if(step() === 2) { {{ t().ai_recommender_step_web_2_title }} }
+          @else if(step() === 10) { {{ t().ai_recommender_step_marketing_1_title }} }
+          @else if(step() === 11) { {{ t().ai_recommender_step_marketing_2_title }} }
+          @else if(step() === 12) { {{ t().ai_recommender_step_design_1_title }} }
+          @else if(step() === 13) { {{ t().ai_recommender_step_design_2_title }} }
+          @else if(step() === 50) { {{ t().ai_recommender_step_industry_title }} }
+          @else if(step() === 51) { {{ t().ai_recommender_step_audience_title }} }
+          @else if(step() === 52) { {{ t().ai_recommender_step_competitors_title }} }
+          @else if(step() === 53) { {{ t().ai_recommender_step_features_title }} }
+          @else if(step() === 90) { {{ t().ai_recommender_step_communication_title }} }
+          @else if(step() === 100) { {{ t().ai_recommender_step_final_title }} }
+          @else { {{ t().ai_recommender_step_0_title }} }
+        </h2>
+        
+        <!-- Subtitle -->
+        @if(step() === 0) {
+          <p class="text-xl text-gray-300 font-medium mb-6">
+            {{ t().ai_recommender_step_0_subtitle }}
+          </p>
+        }
+
+        <!-- Animated Arrow -->
+        @if(step() === 0) {
+          <div class="flex justify-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center animated-arrow">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Step 0: Main Selection -->
+      @if (step() === 0) {
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 px-4 md:px-12">
+          <div (click)="selectAnswer('service_type', 'Web Development', 1)" class="selection-box box-web group">
+            <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">&lt;/&gt;</div>
+            <h3 class="text-xl font-bold text-white group-hover:text-brand-blue transition-colors">{{ t().ai_recommender_service_web }}</h3>
+          </div>
+          <div (click)="selectAnswer('service_type', 'Digital Marketing', 10)" class="selection-box box-mkt group">
+            <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">📈</div>
+            <h3 class="text-xl font-bold text-white group-hover:text-brand-purple transition-colors">{{ t().ai_recommender_service_marketing }}</h3>
+          </div>
+          <div (click)="selectAnswer('service_type', 'Graphic Design', 12)" class="selection-box box-des group">
+            <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">🎨</div>
+            <h3 class="text-xl font-bold text-white group-hover:text-pink-500 transition-colors">{{ t().ai_recommender_service_design }}</h3>
+          </div>
+        </div>
+      }
+
+      <!-- Loading & Results -->
+      @else if (step() === 'loading') {
+        <div class="py-12 text-center">
+          <div class="relative w-20 h-20 mx-auto mb-6">
+            <div class="absolute inset-0 rounded-full border-4 border-brand-purple/30 animate-ping"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-t-brand-purple border-r-transparent border-b-brand-purple border-l-transparent animate-spin"></div>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">{{ loadingMessage() }}</h3>
+        </div>
+      }
+      @else if (step() === 'success') {
+        <div class="py-8 px-4 text-center animate-fade-in">
+          <h3 class="text-3xl font-bold text-white mb-6">{{ t().ai_recommender_result_title }}</h3>
+          <div class="bg-white/5 rounded-2xl p-6 mb-8 border border-white/10">
+             <h4 class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-blue mb-4">
+                {{ recommendation()?.recommended_package }}
+              </h4>
+              <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+                {{ recommendation()?.reasoning }}
+              </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+            <a [href]="getWhatsAppLink()" target="_blank" class="flex-1 py-4 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-xl font-bold text-lg shadow-lg transition-transform hover:scale-105 flex items-center justify-center gap-2">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.654-.698c.93.597 2.006.943 3.097.944h.002c3.181 0 5.768-2.587 5.769-5.768.001-1.541-.6-2.988-1.691-4.078-1.089-1.09-2.535-1.691-4.371-1.691zm.002-6.172c6.578 0 11.932 5.355 11.934 11.933 0 3.091-1.157 6.004-3.278 8.239l.686 2.512-4.759-1.248c-1.412.778-2.998 1.191-4.583 1.192-6.578 0-11.933-5.355-11.933-11.933 0-3.091 1.157-6.004 3.278-8.239-2.121-2.235-3.278-5.148-3.278-8.239 0-6.578 5.355-11.933 11.933-11.933zm4.555 14.105c-.253-.127-1.5-.74-1.733-.825-.232-.084-.401-.127-.57.127-.168.253-.653.825-.801 1.013-.147.19-.296.212-.548.085-.253-.127-1.068-.394-2.035-1.256-.751-.669-1.259-1.495-1.407-1.748-.148-.253-.016-.39.111-.516.114-.113.253-.296.38-.444.127-.148.169-.253.253-.422.085-.17.042-.317-.021-.444-.064-.127-.57-1.374-.781-1.881-.206-.494-.415-.427-.57-.435l-.486-.008c-.169 0-.444.063-.676.317-.232.253-.888.867-.888 2.114 0 1.247.909 2.452 1.035 2.621.127.169 1.788 2.73 4.332 3.828.605.261 1.076.417 1.443.533.609.193 1.163.166 1.602.1.483-.072 1.5-.613 1.711-1.204.212-.592.212-1.099.148-1.204-.063-.106-.232-.17-.485-.296z"/></svg>
+              {{ t().ai_recommender_whatsapp_cta }}
+            </a>
+            <button (click)="reset()" class="px-6 py-4 border border-white/20 text-white rounded-xl hover:bg-white/10 transition-colors font-semibold">{{ t().ai_recommender_start_over_btn }}</button>
+          </div>
+        </div>
+      }
+
+      <!-- Questions Flow - All Steps -->
+      @else {
+        <div class="py-8 px-4 animate-fade-in">
+           <button (click)="reset()" class="mb-6 text-gray-400 hover:text-white flex items-center gap-2 text-sm">
+             {{ translationService.language() === 'ar' ? '← ابدأ من جديد' : '← Start Over' }}
+           </button>
+
+           <!-- Web Development Flow -->
+           @if (step() === 1) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('goal', 'Showcase Portfolio', 2)" class="option-button">{{ t().ai_recommender_goal_web_showcase }}</button>
+               <button (click)="selectAnswer('goal', 'E-commerce', 2)" class="option-button">{{ t().ai_recommender_goal_web_ecommerce }}</button>
+               <button (click)="selectAnswer('goal', 'Company Info', 2)" class="option-button">{{ t().ai_recommender_goal_web_info }}</button>
+               <button (click)="selectAnswer('goal', 'Landing Page', 2)" class="option-button">{{ t().ai_recommender_goal_web_landing }}</button>
+             </div>
+           }
+           @else if (step() === 2) {
+             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+               <button (click)="selectAnswer('assets', 'Yes', 50)" class="option-button">{{ t().ai_recommender_assets_yes }}</button>
+               <button (click)="selectAnswer('assets', 'Some', 50)" class="option-button">{{ t().ai_recommender_assets_some }}</button>
+               <button (click)="selectAnswer('assets', 'No', 50)" class="option-button">{{ t().ai_recommender_assets_no }}</button>
+             </div>
+           }
+
+           <!-- Marketing Flow -->
+           @else if (step() === 10) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('goal', 'Generate Leads', 11)" class="option-button">{{ t().ai_recommender_goal_marketing_leads }}</button>
+               <button (click)="selectAnswer('goal', 'Brand Awareness', 11)" class="option-button">{{ t().ai_recommender_goal_marketing_brand }}</button>
+               <button (click)="selectAnswer('goal', 'Website Traffic', 11)" class="option-button">{{ t().ai_recommender_goal_marketing_traffic }}</button>
+               <button (click)="selectAnswer('goal', 'Social Growth', 11)" class="option-button">{{ t().ai_recommender_goal_marketing_social }}</button>
+             </div>
+           }
+           @else if (step() === 11) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('platform', 'Google', 50)" class="option-button">{{ t().ai_recommender_platform_google }}</button>
+               <button (click)="selectAnswer('platform', 'Social Media', 50)" class="option-button">{{ t().ai_recommender_platform_social }}</button>
+               <button (click)="selectAnswer('platform', 'Both', 50)" class="option-button">{{ t().ai_recommender_platform_both }}</button>
+               <button (click)="selectAnswer('platform', 'Unsure', 50)" class="option-button">{{ t().ai_recommender_platform_unsure }}</button>
+             </div>
+           }
+
+           <!-- Design Flow -->
+           @else if (step() === 12) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('goal', 'Branding', 13)" class="option-button">{{ t().ai_recommender_goal_design_branding }}</button>
+               <button (click)="selectAnswer('goal', 'Social Media', 13)" class="option-button">{{ t().ai_recommender_goal_design_social }}</button>
+               <button (click)="selectAnswer('goal', 'Print', 13)" class="option-button">{{ t().ai_recommender_goal_design_print }}</button>
+               <button (click)="selectAnswer('goal', 'UI/UX', 13)" class="option-button">{{ t().ai_recommender_goal_design_uiux }}</button>
+             </div>
+           }
+           @else if (step() === 13) {
+             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+               <button (click)="selectAnswer('brand_guide', 'Yes', 50)" class="option-button">{{ t().ai_recommender_brand_guide_yes }}</button>
+               <button (click)="selectAnswer('brand_guide', 'Basic', 50)" class="option-button">{{ t().ai_recommender_brand_guide_basic }}</button>
+               <button (click)="selectAnswer('brand_guide', 'No', 50)" class="option-button">{{ t().ai_recommender_brand_guide_no }}</button>
+             </div>
+           }
+
+           <!-- Common Detailed Steps (Industry, Audience, Competitors, Features, Communication) -->
+           @else if (step() === 50) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('industry', 'E-commerce', 51)" class="option-button">{{ t().ai_recommender_industry_ecommerce }}</button>
+               <button (click)="selectAnswer('industry', 'Real Estate', 51)" class="option-button">{{ t().ai_recommender_industry_real_estate }}</button>
+               <button (click)="selectAnswer('industry', 'Food', 51)" class="option-button">{{ t().ai_recommender_industry_food }}</button>
+               <button (click)="selectAnswer('industry', 'Professional', 51)" class="option-button">{{ t().ai_recommender_industry_professional }}</button>
+               <button (click)="selectAnswer('industry', 'Health', 51)" class="option-button">{{ t().ai_recommender_industry_health }}</button>
+               <button (click)="selectAnswer('industry', 'Other', 51)" class="option-button">{{ t().ai_recommender_industry_other }}</button>
+             </div>
+           }
+           @else if (step() === 51) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('audience', 'General Public', 52)" class="option-button">{{ t().ai_recommender_audience_general }}</button>
+               <button (click)="selectAnswer('audience', 'B2B', 52)" class="option-button">{{ t().ai_recommender_audience_b2b }}</button>
+               <button (click)="selectAnswer('audience', 'Niche', 52)" class="option-button">{{ t().ai_recommender_audience_niche }}</button>
+               <button (click)="selectAnswer('audience', 'Unsure', 52)" class="option-button">{{ t().ai_recommender_audience_unsure }}</button>
+             </div>
+           }
+           @else if (step() === 52) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('competitors', 'Yes', 53)" class="option-button">{{ t().ai_recommender_competitors_yes }}</button>
+               <button (click)="selectAnswer('competitors', 'No', 53)" class="option-button">{{ t().ai_recommender_competitors_no }}</button>
+             </div>
+           }
+           @else if (step() === 53) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="selectAnswer('features', 'Blog', 90)" class="option-button">{{ t().ai_recommender_feature_blog }}</button>
+               <button (click)="selectAnswer('features', 'Booking', 90)" class="option-button">{{ t().ai_recommender_feature_booking }}</button>
+               <button (click)="selectAnswer('features', 'Chat', 90)" class="option-button">{{ t().ai_recommender_feature_chat }}</button>
+               <button (click)="selectAnswer('features', 'Multi-language', 90)" class="option-button">{{ t().ai_recommender_feature_multilang }}</button>
+               <button (click)="selectAnswer('features', 'None', 90)" class="option-button col-span-1 sm:col-span-2">{{ t().ai_recommender_feature_none }}</button>
+             </div>
+           }
+           @else if (step() === 90) {
+             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+               <button (click)="selectAnswer('communication', 'WhatsApp', 100)" class="option-button">{{ t().ai_recommender_comm_whatsapp }}</button>
+               <button (click)="selectAnswer('communication', 'Email', 100)" class="option-button">{{ t().ai_recommender_comm_email }}</button>
+               <button (click)="selectAnswer('communication', 'Phone', 100)" class="option-button">{{ t().ai_recommender_comm_call }}</button>
+             </div>
+           }
+           @else if (step() === 100) {
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               <button (click)="submitAnswers('budget', 'Under 1500')" class="option-button">{{ t().ai_recommender_budget_1 }}</button>
+               <button (click)="submitAnswers('budget', '1500-3000')" class="option-button">{{ t().ai_recommender_budget_2 }}</button>
+               <button (click)="submitAnswers('budget', '3000-6000')" class="option-button">{{ t().ai_recommender_budget_3 }}</button>
+               <button (click)="submitAnswers('budget', '6000+')" class="option-button">{{ t().ai_recommender_budget_4 }}</button>
+             </div>
+           }
+        </div>
+      }
+
+    </div>
+  </div>
+</section>
